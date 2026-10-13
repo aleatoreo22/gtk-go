@@ -1,0 +1,149 @@
+using Gtk 4.0;
+
+Gtk.Window main {
+  title: _("teste");
+  height-request: 600;
+  width-request: 800;
+
+  titlebar: HeaderBar {
+    show-title-buttons: true;
+    use-native-controls: true;
+  };
+
+  Overlay {
+    Box {
+      orientation: horizontal;
+
+      Box {
+        orientation: vertical;
+        // Telas
+        Frame {
+          styles [
+            "frame-legal",
+          ]
+
+          Box {
+            spacing: 5;
+            orientation: vertical;
+
+            Box {
+              orientation: horizontal;
+              spacing: 120;
+              margin-start: 5;
+
+              Label {
+                label: _("Telas");
+              }
+
+              Button btnAddWindow {
+                label: _("+");
+              }
+            }
+
+            ScrolledWindow {
+              vexpand: true;
+
+              ListView {
+                factory: BuilderListItemFactory {
+                  template ListItem {
+                    child: Label {
+                      label: bind template.item as <StringObject>.string;
+                      xalign: 0;
+                      margin-start: 12;
+                      margin-top: 6;
+                      margin-bottom: 6;
+                    };
+                  }
+                };
+
+                model: SingleSelection {
+                  model: StringList {
+                    strings: [
+                      "Teste",
+                      "Teste 2",
+                      "Teste 3",
+                      "Teste 4",
+                    ];
+                  };
+                };
+              }
+            }
+          }
+        }
+
+        // Estilos
+        Frame {
+          Box {
+            orientation: vertical;
+            spacing: 5;
+
+            Box {
+              orientation: horizontal;
+              spacing: 120;
+              margin-start: 5;
+
+              Label {
+                label: _("Estilos");
+              }
+
+              Button btnAddStyle {
+                label: _("+");
+              }
+            }
+
+            ScrolledWindow {
+              vexpand: true;
+
+              ListView {
+                factory: BuilderListItemFactory {
+                  template ListItem {
+                    child: Label {
+                      label: bind template.item as <StringObject>.string;
+                      xalign: 0;
+                      margin-start: 12;
+                      margin-top: 6;
+                      margin-bottom: 6;
+                    };
+                  }
+                };
+
+                model: SingleSelection {
+                  model: StringList {
+                    strings: [
+                      "Teste",
+                      "Teste 2",
+                      "Teste 3",
+                      "Teste 4",
+                    ];
+                  };
+                };
+              }
+            }
+          }
+        }
+      }
+    }
+
+    [overlay]
+    Box {
+      orientation: vertical;
+
+      Button btnRefresh {
+        label: _("Refresh UI");
+      }
+
+      CheckButton chbAutoRefresh {
+        label: _("Auto Refresh");
+      }
+
+      CheckButton chbEnableStyle {
+        label: _("Enable Style");
+      }
+
+      valign: end;
+      halign: end;
+      margin-bottom: 10;
+      margin-end: 10;
+    }
+  }
+}
